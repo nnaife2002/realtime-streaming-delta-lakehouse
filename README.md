@@ -201,7 +201,7 @@ Two environment notes from verifying on that VM, both handled in code:
 ## Tests
 
 ```bash
-.venv/bin/pytest -q            # unit + Spark transform tests
+.venv/bin/python -m pytest -q   # unit + Spark transform tests
 .venv/bin/ruff check src scripts tests
 ```
 
