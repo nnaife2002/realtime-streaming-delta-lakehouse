@@ -29,7 +29,7 @@ dashboard:
 	$(PYTHON) -m src.dashboard
 
 test:
-	$(VENV)/bin/pytest -q
+	$(PYTHON) -m pytest -q
 
 lint:
 	$(VENV)/bin/ruff check src scripts tests
