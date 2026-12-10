@@ -1,0 +1,51 @@
+# Realtime Streaming Delta Lakehouse — configuration
+# Copy to config.local.yaml and edit for your environment if needed.
+# The stream job loads config.yaml by default.
+
+kafka:
+  bootstrap_servers: "localhost:9092"
+  topic: "sensor-readings"
+  partitions: 3
+  replication_factor: 1
+  # "earliest" replays the whole topic (used by the recovery demo).
+  # Use "latest" in a long-running deployment.
+  starting_offsets: "earliest"
+
+generator:
+  devices:
+    - "sensor-01"
+    - "sensor-02"
+    - "sensor-03"
+    - "sensor-04"
+    - "sensor-05"
+  readings_per_second: 10
+  temperature_range: [15.0, 35.0]
+  humidity_range: [30.0, 80.0]
+  # Fraction of sends that are exact re-sends of an earlier event (same event_id).
+  # Exercises the exactly-once deduplication path.
+  duplicate_rate: 0.03
+  # Fraction of readings whose event_time is deliberately in the past.
+  late_rate: 0.05
+  # Late readings are between late_min_minutes and late_max_minutes behind "now".
+  late_min_minutes: 11
+  late_max_minutes: 30
+
+streaming:
+  # Events older than (max event_time seen in the micro-batch - watermark)
+  # are treated as late and routed to the quarantine table.
+  watermark: "10 minutes"
+  window: "5 minutes"
+  trigger: "5 seconds"
+  checkpoint_location: "data/checkpoints/stream"
+  bronze_table: "data/delta/bronze"
+  gold_table: "data/delta/gold"
+  quarantine_table: "data/delta/quarantine"
+  # Streaming source: "kafka" (default, production) or "files" (local
+  # alternative — the generator writes JSON files into this directory).
+  # See README.md "Running without Kafka".
+  source: "kafka"
+  files_input_dir: "data/incoming"
+
+paths:
+  manifest: "data/manifest.jsonl"
+  stream_log: "data/stream.log"
