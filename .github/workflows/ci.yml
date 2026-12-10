@@ -36,7 +36,7 @@ jobs:
         run: ruff check src scripts tests
 
       - name: Run tests
-        run: pytest -q
+        run: python -m pytest -q
 
       - name: Generator dry-run smoke test
         run: python -m src.generator --count 20 --dry-run --no-manifest
