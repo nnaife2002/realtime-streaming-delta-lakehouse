@@ -1,0 +1,9 @@
+# Runtime dependencies (pinned). Python 3.11 or 3.12.
+pyspark==3.5.3
+delta-spark==3.2.0
+kafka-python-ng==2.2.2
+pyyaml==6.0.2
+rich==13.9.4
+deltalake==1.0.0
+pyarrow==18.1.0
+pandas==2.2.3

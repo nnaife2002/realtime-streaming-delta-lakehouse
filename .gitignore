@@ -1,0 +1,21 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+# Test / lint caches
+.pytest_cache/
+.ruff_cache/
+# Runtime data: Delta tables, checkpoints, logs, manifests
+data/
+# Downloaded Spark jars (fetched by scripts/fetch_delta_jars.py)
+.delta-jars/
+.spark-tmp/
+# Local overrides
+config/config.local.yaml
+# OS / editors
+.DS_Store
+.idea/
+.vscode/
+*.log
